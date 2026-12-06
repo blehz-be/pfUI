@@ -4,13 +4,15 @@ pfUI:RegisterModule("uf_blehzui", "vanilla", function ()
   local caption_height_multiplier = 1.2
 
   local function updateStatusBar(statusbar, bartexture)
-    statusbar:SetStatusBarBackgroundTexture(bartexture)
+    if (bartexture) then
+      statusbar:SetStatusBarBackgroundTexture(bartexture)
+    end
     statusbar:SetStatusBarBackgroundColor(0.32, 0.19, 0.25, 1)
   end
 
   local function updateUnitFrameStatusBars(unitframe)
     updateStatusBar(unitframe.hp.bar, pfUI.media[unitframe.config.bartexture])
-    --updateStatusBar(unitframe.power.bar, pfUI.media[unitframe.config.bartexture])
+    updateStatusBar(unitframe.power.bar)
   end
 
   local function addCaptionToUnitFrame(unitframe)
